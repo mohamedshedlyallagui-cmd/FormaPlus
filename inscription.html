@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Préinscription | FormaPlus</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <link rel="stylesheet" href="style.css" />
+  <script src="inscription.js"></script>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html"><span>F</span> FormaPlus</a
+      ><button class="menu-toggle" type="button" onclick="menu()" aria-label="Ouvrir le menu">☰</button>
+      <nav class="nav" id="navigation">
+        <a href="index.html">Accueil</a><a href="formations.html">Formations</a
+        ><a href="certifications.html">Certifications</a
+        ><a class="nav-cta active" href="inscription.html">Préinscription</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero compact">
+        <p class="eyebrow">FAITES LE PREMIER PAS</p>
+        <h1>Votre préinscription<br /><span>commence ici.</span></h1>
+        <p>Remplissez le formulaire et notre équipe pourra prendre connaissance de votre demande.</p>
+      </section>
+      <section class="section form-section">
+        <div class="form-intro">
+          <div class="form-icon">✉</div>
+          <h2>Rejoignez FormaPlus</h2>
+          <p>Les champs marqués d'un * sont obligatoires.</p>
+          <div class="form-note">
+            🔒 Vos informations sont utilisées uniquement dans le cadre de cette préinscription de démonstration.
+          </div>
+        </div>
+        <form id="registrationForm" class="registration-form" novalidate>
+          <div class="form-row">
+            <label>Nom *<input type="text" id="lastName" placeholder="Votre nom" required /></label
+            ><label>Prénom *<input type="text" id="firstName" placeholder="Votre prénom" required /></label>
+          </div>
+          <label>Adresse e-mail *<input type="email" id="email" placeholder="exemple@email.com" required /></label>
+          <label>Téléphone<input type="tel" id="phone" placeholder="+216 XX XXX XXX" /></label>
+          <label
+            >Formation souhaitée *<select id="chosenCourse" required>
+              <option value="">Choisir une formation</option>
+              <option>Développement Web</option>
+              <option>UI / UX Design</option>
+              <option>Pack Office</option>
+              <option>Marketing Digital</option>
+              <option>Réseaux Informatiques</option>
+              <option>Python pour débutants</option>
+            </select></label
+          >
+          <label
+            >Votre message<textarea
+              id="message"
+              rows="4"
+              placeholder="Parlez-nous de vos objectifs (facultatif)"
+            ></textarea>
+          </label>
+          <button class="btn btn-primary submit-btn" type="submit">Envoyer ma préinscription →</button>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer">
+      <a class="logo" href="index.html"><span>F</span> FormaPlus</a>
+      <p>© 2026 FormaPlus — Centre de Formation et de Certification</p>
+    </footer>
+    <script src="js/inscription.js"></script>
+    <script src="js/formations.js"></script>
+  </body>
+</html>
