@@ -4,14 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Formations | FormaPlus</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <link rel="stylesheet" href="style.css" />
-  <script src="formations.js"></script>
   <body>
     <header class="site-header">
       <a class="logo" href="index.html"><span>F</span> FormaPlus</a
-      ><button class="menu-toggle" type="button" onclick="menu()" aria-label="Ouvrir le menu">☰</button>
+      ><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">☰</button>
       <nav class="nav" id="navigation">
         <a href="index.html">Accueil</a><a class="active" href="formations.html">Formations</a
         ><a href="certifications.html">Certifications</a><a class="nav-cta" href="inscription.html">Préinscription</a>
@@ -56,6 +54,6 @@
       <a class="logo" href="index.html"><span>F</span> FormaPlus</a>
       <p>© 2026 FormaPlus — Centre de Formation et de Certification</p>
     </footer>
-    <script src="js/formations.js"></script>
+    <script src="formations.js" defer></script>
   </body>
 </html>

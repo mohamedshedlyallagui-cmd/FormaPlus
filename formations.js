@@ -8,7 +8,15 @@ const formations = [
   {id:6, name:"Réseaux Informatiques", domain:"Réseaux", duration:"32 heures", price:500, description:"Comprenez les bases des réseaux et leur fonctionnement."}
 ];
 
-let selectedCourses = JSON.parse(localStorage.getItem("formaPlusSelection") || "[]");
+let selectedCourses = [];
+try {
+  const savedSelection = JSON.parse(localStorage.getItem("formaPlusSelection") || "[]");
+  if (Array.isArray(savedSelection)) {
+    selectedCourses = savedSelection.filter(id => formations.some(course => course.id === id));
+  }
+} catch {
+  localStorage.removeItem("formaPlusSelection");
+}
 
 function saveSelection() {
   localStorage.setItem("formaPlusSelection", JSON.stringify(selectedCourses));
@@ -72,9 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
     filter.addEventListener("change", event => renderFormations(event.target.value));
   }
   document.querySelectorAll(".details-toggle").forEach(button => {
+    button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
       const conditions = button.nextElementSibling;
       conditions.classList.toggle("open");
+      button.setAttribute("aria-expanded", conditions.classList.contains("open"));
       button.textContent = conditions.classList.contains("open") ? "Conditions d'accès −" : "Conditions d'accès +";
     });
   });
@@ -83,7 +93,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menuButton && nav) {
     menuButton.addEventListener("click", () => {
       nav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", nav.classList.contains("open"));
+      const isOpen = nav.classList.contains("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
     });
+  }
+
+  const chosenCourse = document.getElementById("chosenCourse");
+  if (chosenCourse && selectedCourses.length) {
+    const firstSelectedCourse = formations.find(course => course.id === selectedCourses[0]);
+    if (firstSelectedCourse && [...chosenCourse.options].some(option => option.value === firstSelectedCourse.name)) {
+      chosenCourse.value = firstSelectedCourse.name;
+    }
   }
 });
